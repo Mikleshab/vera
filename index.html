@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вера, которая двигает горы — книга в подарок</title>
+<meta name="description" content="Электронная книга Михаила Шабронова. Скачай бесплатно: PDF или EPUB.">
+<meta property="og:type" content="book">
+<meta property="og:title" content="Вера, которая двигает горы">
+<meta property="og:description" content="Книга в подарок. Михаил Шабронов, церковь One church, Пхукет">
+<meta property="og:image" content="https://mikleshab.github.io/vera/preview.jpg">
+<meta property="og:url" content="https://mikleshab.github.io/vera/">
+<meta name="theme-color" content="#193766">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#193766 url(pattern.png) top right/min(1100px,170vw) no-repeat;color:#fff;font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:1000px;margin:0 auto;padding:28px 20px 40px;display:grid;gap:26px}
+.cover{display:block;width:min(56vw,250px);height:auto;margin:0 auto;border-radius:6px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.gift{color:#FFA497;font-weight:700;font-size:19px}
+h1{font-size:clamp(31px,8.4vw,50px);line-height:1.08;font-weight:800;margin:4px 0 8px;text-wrap:balance}
+.author{color:#D5DEEE}
+.ask{margin:26px 0 12px;font-size:21px;font-weight:700}
+.btn{display:flex;align-items:center;gap:16px;width:100%;padding:16px 18px;margin-top:12px;border-radius:12px;color:#fff;text-decoration:none;background:#244A85;border:1px solid #4A6FAB}
+.btn.main{background:#C4281C;border-color:#C4281C}
+.btn:hover{filter:brightness(1.12)}
+.btn:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.kind{flex:0 0 62px;font-weight:800;font-size:20px;text-align:center}
+.btn b{display:block;font-size:20px;line-height:1.25}
+.btn small{display:block;font-size:16px;line-height:1.35;color:#E6ECF7}
+.btn.main small{color:#fff}
+.help{margin-top:22px;font-size:16px;color:#D5DEEE}
+.help summary{cursor:pointer;padding:8px 0;font-size:17px;color:#fff}
+.help p{margin:6px 0 10px}
+button{margin-top:14px;padding:13px 20px;font:inherit;font-weight:600;color:#fff;background:none;border:1px solid #8FA8CF;border-radius:12px;cursor:pointer}
+footer{margin-top:26px;font-size:16px;color:#D5DEEE}
+@media(min-width:800px){main{grid-template-columns:360px 1fr;gap:56px;align-items:center;min-height:100vh}.cover{width:360px}}
+</style>
+</head>
+<body>
+<main>
+<img class="cover" src="cover.jpg" width="720" height="1280" alt="Обложка книги «Вера, которая двигает горы»">
+<div>
+<p class="gift">Книга в подарок</p>
+<h1>Вера, которая двигает горы</h1>
+<p class="author">Михаил Шабронов</p>
+<p class="ask">Выбери, как тебе удобнее:</p>
+<a class="btn main" href="vera-dvigaet-gory.pdf"><span class="kind">PDF</span><span><b>Читать сразу</b><small>Подходит для любого телефона. 3,6 МБ</small></span></a>
+<a class="btn" href="vera-dvigaet-gory.epub" download="Вера, которая двигает горы.epub"><span class="kind">EPUB</span><span><b>Для приложения с книгами</b><small>Можно менять размер букв и цвет фона. 1,2 МБ</small></span></a>
+<details class="help"><summary>Как открыть EPUB?</summary>
+<p><strong>Айфон.</strong> Нажми на кнопку EPUB и разреши загрузку. Потом открой файл в «Загрузках» и выбери приложение «Книги».</p>
+<p><strong>Андроид.</strong> Скачай файл и открой его в приложении для чтения, например в «Google Play Книгах».</p>
+<p>Не получается? Выбери PDF, он откроется сразу.</p></details>
+<button type="button" id="share">Поделиться книгой</button>
+<footer>Церковь One church, Пхукет</footer>
+</div>
+</main>
+<script>
+var b=document.getElementById("share");
+b.onclick=async function(){
+  var u=location.href.split("#")[0];
+  try{
+    if(navigator.share){await navigator.share({title:"Вера, которая двигает горы",text:"Книга в подарок",url:u})}
+    else{await navigator.clipboard.writeText(u);b.textContent="Ссылка скопирована"}
+  }catch(e){if(e.name!=="AbortError")b.textContent=u}
+};
+</script>
+</body>
+</html>
