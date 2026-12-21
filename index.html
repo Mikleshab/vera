@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Вера, которая двигает горы — книга в подарок</title>
-<meta name="description" content="Электронная книга Михаила Шабронова. Скачай бесплатно: PDF или EPUB.">
+<meta name="description" content="Электронная книга Михаила Шабронова. Читай или слушай бесплатно: PDF, EPUB и аудиокнига.">
 <meta property="og:type" content="book">
 <meta property="og:title" content="Вера, которая двигает горы">
 <meta property="og:description" content="Книга в подарок. Михаил Шабронов, церковь One church, Пхукет">
@@ -33,8 +33,22 @@ h1{font-size:clamp(31px,8.4vw,50px);line-height:1.08;font-weight:800;margin:4px 
 .help summary{cursor:pointer;padding:8px 0;font-size:17px;color:#fff}
 .help p{margin:6px 0 10px}
 button{margin-top:14px;padding:13px 20px;font:inherit;font-weight:600;color:#fff;background:none;border:1px solid #8FA8CF;border-radius:12px;cursor:pointer}
+.audio summary{cursor:pointer;list-style:none}
+.audio summary::-webkit-details-marker{display:none}
+.audio summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.kind svg{display:block;margin:0 auto}
+.player{margin-top:10px;padding:16px;border-radius:12px;background:#122A50;border:1px solid #4A6FAB}
+.now{font-weight:700;margin-bottom:10px}
+audio{display:block;width:100%;color-scheme:dark}
+.player ol{list-style:none;padding:0;margin:14px 0 0}
+.player li{border-top:1px solid #2F5290}
+.player li button{display:flex;justify-content:space-between;gap:14px;width:100%;margin:0;padding:13px 8px;border:0;border-radius:6px;text-align:left;font-weight:400;font-size:17px;line-height:1.3}
+.player li button[aria-current]{background:#244A85;font-weight:700}
+.player li span+span{color:#D5DEEE;font-weight:400;font-variant-numeric:tabular-nums}
+.full{display:block;margin-top:14px;padding:13px 16px;border:1px solid #8FA8CF;border-radius:12px;color:#fff;text-align:center;text-decoration:none;font-size:17px;font-weight:600}
+.full small{display:block;font-weight:400;font-size:16px;color:#D5DEEE}
 footer{margin-top:26px;font-size:16px;color:#D5DEEE}
-@media(min-width:800px){main{grid-template-columns:380px 1fr;gap:56px;align-items:center;min-height:100vh}.cover{width:380px}}
+@media(min-width:800px){main{grid-template-columns:380px 1fr;gap:56px;align-items:center;min-height:100vh}.cover{width:380px}main:has(.audio[open]){align-items:start}}
 </style>
 </head>
 <body>
@@ -47,6 +61,22 @@ footer{margin-top:26px;font-size:16px;color:#D5DEEE}
 <p class="ask">Выбери, как тебе удобнее:</p>
 <a class="btn main" href="vera-dvigaet-gory.pdf"><span class="kind">PDF</span><span><b>Читать сразу</b><small>Подходит для любого телефона. 3,6 МБ</small></span></a>
 <a class="btn" href="vera-dvigaet-gory.epub" download="Вера, которая двигает горы.epub"><span class="kind">EPUB</span><span><b>Для приложения с книгами</b><small>Можно менять размер букв и цвет фона. 1,2 МБ</small></span></a>
+<details class="audio" id="audio"><summary class="btn"><span class="kind"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M3 15h3a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2zM21 15h-3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h1a2 2 0 0 0 2-2z"/></svg></span><span><b>Слушать аудиокнигу</b><small>По главам, прямо здесь. 55 минут</small></span></summary>
+<div class="player">
+<p class="now" id="now">Введение</p>
+<audio id="au" controls preload="none" src="audio-01.mp3"></audio>
+<ol id="list">
+<li><button type="button" data-src="audio-01.mp3" data-mb="2,5 МБ"><span>Введение</span><span>4:00</span></button></li>
+<li><button type="button" data-src="audio-02.mp3" data-mb="6,1 МБ"><span>Глава 1. Имейте веру Божию</span><span>10:24</span></button></li>
+<li><button type="button" data-src="audio-03.mp3" data-mb="5,1 МБ"><span>Глава 2. Что такое вера</span><span>8:36</span></button></li>
+<li><button type="button" data-src="audio-04.mp3" data-mb="3,9 МБ"><span>Глава 3. Чем вера не является</span><span>6:29</span></button></li>
+<li><button type="button" data-src="audio-05.mp3" data-mb="4,2 МБ"><span>Глава 4. На чём стоит вера</span><span>6:58</span></button></li>
+<li><button type="button" data-src="audio-06.mp3" data-mb="5,4 МБ"><span>Глава 5. Какая бывает вера</span><span>9:06</span></button></li>
+<li><button type="button" data-src="audio-07.mp3" data-mb="4,7 МБ"><span>Глава 6. Вера от слышания</span><span>7:56</span></button></li>
+<li><button type="button" data-src="audio-08.mp3" data-mb="0,8 МБ"><span>Идём дальше. Об авторе</span><span>1:06</span></button></li>
+</ol>
+<a class="full" id="dl" href="audio-01.mp3" download="01. Введение.mp3">Скачать эту главу<small id="dlt">Введение. 2,5 МБ</small></a>
+</div></details>
 <details class="help"><summary>Как открыть EPUB?</summary>
 <p><strong>Айфон.</strong> Нажми на кнопку EPUB и разреши загрузку. Потом открой файл в «Загрузках» и выбери приложение «Книги».</p>
 <p><strong>Андроид.</strong> Скачай файл и открой его в приложении для чтения, например в «Google Play Книгах».</p>
@@ -64,6 +94,29 @@ b.onclick=async function(){
     else{await navigator.clipboard.writeText(u);b.textContent="Ссылка скопирована"}
   }catch(e){if(e.name!=="AbortError")b.textContent=u}
 };
+
+var au=document.getElementById("au"),now=document.getElementById("now"),box=document.getElementById("audio"),dl=document.getElementById("dl"),dlt=document.getElementById("dlt"),
+  bs=[].slice.call(document.querySelectorAll("#list button")),cur=0,want=0,saved=0,KEY="vera-audio";
+function mem(v){try{if(v===undefined)return JSON.parse(localStorage.getItem(KEY));localStorage.setItem(KEY,JSON.stringify(v))}catch(e){return null}}
+function name(i){return bs[i].firstChild.textContent}
+function pick(i,t,go){
+  cur=i;want=t||0;au.src=bs[i].dataset.src;now.textContent=name(i);dl.href=bs[i].dataset.src;dl.download="0"+(i+1)+". "+name(i)+".mp3";dlt.textContent=name(i)+". "+bs[i].dataset.mb;
+  bs.forEach(function(x,k){k===i?x.setAttribute("aria-current","true"):x.removeAttribute("aria-current")});
+  if("mediaSession" in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:name(i),artist:"Михаил Шабронов",album:"Вера, которая двигает горы",artwork:[{src:"cover.jpg",sizes:"720x1280",type:"image/jpeg"}]});
+  if(go){var p=au.play();if(p)p.catch(function(){})}
+}
+au.addEventListener("loadedmetadata",function(){if(want){au.currentTime=want;want=0}});
+au.addEventListener("timeupdate",function(){if(!want&&Math.abs(au.currentTime-saved)>4){saved=au.currentTime;mem({i:cur,t:Math.floor(saved)})}});
+au.addEventListener("ended",function(){if(cur<bs.length-1){saved=0;mem({i:cur+1,t:0});pick(cur+1,0,true)}else{mem({i:0,t:0});pick(0,0,false)}});
+bs.forEach(function(x,i){x.onclick=function(){if(i===cur&&!au.paused){au.pause()}else if(i===cur&&(au.currentTime>0||want)){au.play()}else{pick(i,0,true)}}});
+if("mediaSession" in navigator){try{
+  navigator.mediaSession.setActionHandler("nexttrack",function(){if(cur<bs.length-1)pick(cur+1,0,true)});
+  navigator.mediaSession.setActionHandler("previoustrack",function(){pick(Math.max(0,cur-1),0,true)});
+}catch(e){}}
+var m=mem();
+if(m&&bs[m.i]){pick(m.i,m.t,false);if(m.t>5)now.textContent=name(m.i)+", продолжить с "+Math.floor(m.t/60)+":"+("0"+m.t%60).slice(-2)}else pick(0,0,false);
+au.addEventListener("play",function(){now.textContent=name(cur)});
+if(location.hash==="#audio")box.open=true;
 </script>
 </body>
 </html>
