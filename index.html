@@ -29,9 +29,11 @@ h1{font-size:clamp(31px,8.4vw,50px);line-height:1.08;font-weight:800;margin:4px 
 .btn b{display:block;font-size:20px;line-height:1.25}
 .btn small{display:block;font-size:16px;line-height:1.35;color:#E6ECF7}
 .btn.main small{color:#fff}
-.help{margin-top:22px;font-size:16px;color:#D5DEEE}
+.help{margin-top:6px;font-size:16px;color:#D5DEEE}
 .help summary{cursor:pointer;padding:8px 0;font-size:17px;color:#fff}
 .help p{margin:6px 0 10px}
+.help ol{margin:0 0 14px;padding-left:26px}
+.help li{margin-bottom:6px}
 button{margin-top:14px;padding:13px 20px;font:inherit;font-weight:600;color:#fff;background:none;border:1px solid #8FA8CF;border-radius:12px;cursor:pointer}
 .audio summary{cursor:pointer;list-style:none}
 .audio summary::-webkit-details-marker{display:none}
@@ -61,6 +63,20 @@ footer{margin-top:26px;font-size:16px;color:#D5DEEE}
 <p class="ask">Выбери, как тебе удобнее:</p>
 <a class="btn main" href="vera-dvigaet-gory.pdf"><span class="kind">PDF</span><span><b>Читать сразу</b><small>Подходит для любого телефона. 3,6 МБ</small></span></a>
 <a class="btn" href="vera-dvigaet-gory.epub" download="Вера, которая двигает горы.epub"><span class="kind">EPUB</span><span><b>Для приложения с книгами</b><small>Можно менять размер букв и цвет фона. 1,2 МБ</small></span></a>
+<details class="help"><summary>Как открыть EPUB на телефоне?</summary>
+<p><strong>Айфон</strong></p>
+<ol>
+<li>Открой эту страницу в Safari, а не внутри Телеграма или другого приложения.</li>
+<li>Нажми кнопку EPUB и разреши загрузку.</li>
+<li>Открой приложение «Файлы», затем папку «Загрузки».</li>
+<li>Нажми на файл книги. Она откроется в приложении «Книги».</li>
+</ol>
+<p><strong>Андроид</strong></p>
+<ol>
+<li>Нажми кнопку EPUB и скачай файл.</li>
+<li>Открой его в приложении для чтения, например в «Google Play Книгах».</li>
+</ol>
+<p>Не получается? Выбери PDF, он откроется сразу.</p></details>
 <details class="audio" id="audio"><summary class="btn"><span class="kind"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M3 15h3a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2zM21 15h-3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h1a2 2 0 0 0 2-2z"/></svg></span><span><b>Слушать аудиокнигу</b><small>По главам, прямо здесь. 55 минут</small></span></summary>
 <div class="player">
 <p class="now" id="now">Введение</p>
@@ -77,10 +93,6 @@ footer{margin-top:26px;font-size:16px;color:#D5DEEE}
 </ol>
 <a class="full" id="dl" href="audio-01.mp3" download="01. Введение.mp3">Скачать эту главу<small id="dlt">Введение. 2,5 МБ</small></a>
 </div></details>
-<details class="help"><summary>Как открыть EPUB?</summary>
-<p><strong>Айфон.</strong> Нажми на кнопку EPUB и разреши загрузку. Потом открой файл в «Загрузках» и выбери приложение «Книги».</p>
-<p><strong>Андроид.</strong> Скачай файл и открой его в приложении для чтения, например в «Google Play Книгах».</p>
-<p>Не получается? Выбери PDF, он откроется сразу.</p></details>
 <button type="button" id="share">Поделиться книгой</button>
 <footer>Церковь One church, Пхукет</footer>
 </div>
