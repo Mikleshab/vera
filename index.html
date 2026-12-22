@@ -175,7 +175,7 @@ if(m&&bs[m.i]){pick(m.i,m.t,false);if(m.t>5)now.textContent=name(m.i)+", про�
 au.addEventListener("play",function(){now.textContent=name(cur)});
 if(location.hash==="#audio")box.open=true;
 
-var RV={"action": "https://docs.google.com/forms/d/e/1FAIpQLScErLw0VqRv2FdTQ9sackASJ6KxrEszDY76VFKsHG8Dim0l1Q/formResponse", "q1": "entry.751711893", "who": "entry.358780004", "ok": "entry.1924695719", "csv": ""},rf=document.getElementById("rf"),msg=document.getElementById("msg"),wr=document.getElementById("write"),
+var RV={"action": "https://docs.google.com/forms/d/e/1FAIpQLScErLw0VqRv2FdTQ9sackASJ6KxrEszDY76VFKsHG8Dim0l1Q/formResponse", "q1": "entry.751711893", "who": "entry.358780004", "ok": "entry.1924695719", "csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ5Tfcj6C-FpnZcOzU17awGGznVUpKpPu5rQeUE_3C3DgOlgHV3nHPBywATNplia-_xAhYULmOcgwVQ/pub?gid=2011806315&single=true&output=csv"},rf=document.getElementById("rf"),msg=document.getElementById("msg"),wr=document.getElementById("write"),
   el=function(i){return document.getElementById(i)};
 function say(t){msg.textContent=t;msg.hidden=false}
 rf.onsubmit=async function(e){
