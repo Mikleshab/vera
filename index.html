@@ -49,6 +49,32 @@ audio{display:block;width:100%;color-scheme:dark}
 .player li span+span{color:#D5DEEE;font-weight:400;font-variant-numeric:tabular-nums}
 .full{display:block;margin-top:14px;padding:13px 16px;border:1px solid #8FA8CF;border-radius:12px;color:#fff;text-align:center;text-decoration:none;font-size:17px;font-weight:600}
 .full small{display:block;font-weight:400;font-size:16px;color:#D5DEEE}
+.rev{margin-top:34px}
+.rev #write{margin-top:14px}
+.rev h2{font-size:26px;line-height:1.2;font-weight:800}
+.rev>p{margin-top:6px;color:#D5DEEE}
+.rev blockquote{margin:14px 0 0;padding:14px 0 0;border-top:1px solid #4A6FAB}
+.rev blockquote p{white-space:pre-line;overflow-wrap:anywhere}
+.rev cite{display:block;margin-top:6px;font-style:normal;font-size:16px;color:#FFA497}
+.rev summary{cursor:pointer;list-style:none}
+.rev summary::-webkit-details-marker{display:none}
+.rev summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.rev form{margin-top:10px;padding:16px;border-radius:12px;background:#122A50;border:1px solid #4A6FAB}
+.rev label.q,.rev legend{display:block;padding:0;margin:0 0 6px;font-weight:700}
+.rev label.q{margin-top:18px}
+.rev form>label.q:first-child{margin-top:0}
+.rev label small{font-weight:400;font-size:16px;color:#D5DEEE}
+.rev textarea,.rev input[type=text]{display:block;width:100%;padding:12px;font:inherit;color:#111;background:#fff;border:1px solid #8FA8CF;border-radius:8px}
+.rev .hint{margin:0 0 10px;font-size:16px;color:#D5DEEE}
+.rev textarea{min-height:200px;resize:vertical}
+.rev fieldset{margin:18px 0 0;padding:0;border:0}
+.rev .opt{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
+.rev .opt input{flex:0 0 22px;width:22px;height:22px;margin:2px 0 0;accent-color:#C4281C}
+.rev form button{width:100%;background:#C4281C;border-color:#C4281C}
+.rev form button:disabled{opacity:.6}
+.rev :is(textarea,input):focus-visible{outline:3px solid #FFA497;outline-offset:2px}
+.msg{margin-top:12px;font-weight:700}
+.hp{position:absolute;left:-9999px}
 footer{margin-top:26px;font-size:16px;color:#D5DEEE}
 @media(min-width:800px){main{grid-template-columns:380px 1fr;gap:56px;align-items:center;min-height:100vh}.cover{width:380px}main:has(.audio[open]){align-items:start}}
 </style>
@@ -92,6 +118,26 @@ footer{margin-top:26px;font-size:16px;color:#D5DEEE}
 </ol>
 <a class="full" id="dl" href="audio-01.mp3" download="01. Введение.mp3">Скачать эту главу<small id="dlt">Введение. 2,5 МБ</small></a>
 </div></details>
+<section class="rev" id="otzyvy">
+<h2>Отзывы читателей</h2>
+<p id="lead">Книга коснулась твоего сердца? Расскажи об этом.</p>
+<details id="write"><summary class="btn"><span class="kind"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span><b>Оставить отзыв</b><small>Займёт пару минут, регистрация не нужна</small></span></summary>
+<form id="rf">
+<label class="q" for="q1">Твой отзыв о книге</label>
+<p class="hint" id="hint">Напиши своими словами. Например, что коснулось тебя больше всего или что изменилось в твоей жизни.</p>
+<textarea id="q1" required maxlength="5000" aria-describedby="hint"></textarea>
+<label class="q" for="who">Как тебя зовут и откуда ты? <small>По желанию</small></label>
+<input type="text" id="who" maxlength="120" autocomplete="off">
+<fieldset><legend>Можно показать твой отзыв на этой странице?</legend>
+<label class="opt"><input type="radio" name="ok" value="Да, с именем" required><span>Да, с именем</span></label>
+<label class="opt"><input type="radio" name="ok" value="Да, без имени"><span>Да, без имени</span></label>
+<label class="opt"><input type="radio" name="ok" value="Нет, только автору"><span>Нет, пусть прочитает только автор</span></label></fieldset>
+<div class="hp" aria-hidden="true"><label>Не заполняй <input type="text" id="site" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit" id="send">Отправить отзыв</button>
+</form></details>
+<p class="msg" id="msg" role="status" hidden></p>
+<div id="revs"></div>
+</section>
 <button type="button" id="share">Поделиться книгой</button>
 <footer>Церковь One church, Пхукет</footer>
 </div>
@@ -128,6 +174,34 @@ var m=mem();
 if(m&&bs[m.i]){pick(m.i,m.t,false);if(m.t>5)now.textContent=name(m.i)+", продолжить с "+Math.floor(m.t/60)+":"+("0"+m.t%60).slice(-2)}else pick(0,0,false);
 au.addEventListener("play",function(){now.textContent=name(cur)});
 if(location.hash==="#audio")box.open=true;
+
+var RV={"action": "https://docs.google.com/forms/d/e/1FAIpQLScErLw0VqRv2FdTQ9sackASJ6KxrEszDY76VFKsHG8Dim0l1Q/formResponse", "q1": "entry.751711893", "who": "entry.358780004", "ok": "entry.1924695719", "csv": ""},rf=document.getElementById("rf"),msg=document.getElementById("msg"),wr=document.getElementById("write"),
+  el=function(i){return document.getElementById(i)};
+function say(t){msg.textContent=t;msg.hidden=false}
+rf.onsubmit=async function(e){
+  e.preventDefault();
+  if(el("site").value)return;
+  if(el("q1").value.trim().length<3){say("Напиши хотя бы несколько слов.");el("q1").focus();return}
+  var d=new URLSearchParams(),b=el("send");
+  d.set(RV.q1,el("q1").value.trim());d.set(RV.who,el("who").value.trim());d.set(RV.ok,rf.elements.ok.value);
+  b.disabled=true;b.textContent="Отправляю…";
+  try{
+    if(!RV.action)throw 0;
+    await fetch(RV.action,{method:"POST",mode:"no-cors",body:d});
+    rf.reset();wr.open=false;say("Спасибо! Твой отзыв отправлен автору.");msg.scrollIntoView({block:"center"});
+  }catch(x){say("Отзыв не отправился. Проверь интернет и нажми ещё раз, текст сохранился.")}
+  b.disabled=false;b.textContent="Отправить отзыв";
+};
+function csv(t){var R=[],r=[],c="",q=false;for(var i=0;i<t.length;i++){var h=t[i];
+  if(q){if(h==='"'){if(t[i+1]==='"'){c+=h;i++}else q=false}else c+=h}
+  else if(h==='"')q=true;else if(h===","){r.push(c);c=""}else if(h==="\n"){r.push(c);R.push(r);r=[];c=""}else if(h!=="\r")c+=h}
+  if(c||r.length){r.push(c);R.push(r)}return R}
+function show(rows){rows.forEach(function(x){
+  var t=[x[0],x[1]].map(function(v){return(v||"").trim()}).filter(Boolean).join("\n\n");if(!t)return;
+  var q=document.createElement("blockquote"),p=document.createElement("p"),c=document.createElement("cite");
+  p.textContent=t;c.textContent=(x[2]||"").trim()||"Читатель книги";q.append(p,c);el("revs").append(q)})}
+if(RV.csv)fetch(RV.csv).then(function(a){if(!a.ok)throw 0;return a.text()}).then(function(t){show(csv(t).slice(1).reverse())}).catch(function(){});
+if(location.hash==="#otzyvy")wr.open=true;
 </script>
 </body>
 </html>
