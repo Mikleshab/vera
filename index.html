@@ -175,6 +175,21 @@ if(m&&bs[m.i]){pick(m.i,m.t,false);if(m.t>5)now.textContent=name(m.i)+", про�
 au.addEventListener("play",function(){now.textContent=name(cur)});
 if(location.hash==="#audio")box.open=true;
 
+var CN={"action": "https://docs.google.com/forms/d/e/1FAIpQLScyC0npQVYdCoJZSCkMaTtUVu75N4TUJnGI_ZqZnwkNZYQ6eg/formResponse", "f": "entry.1933492833", "host": "mikleshab.github.io"};
+function count(x){
+  if(location.hostname!==CN.host)return;
+  try{var k="vera-n-"+x,t=new Date().toDateString();if(localStorage.getItem(k)===t)return;localStorage.setItem(k,t)}catch(e){}
+  var d=new URLSearchParams();d.set(CN.f,x);
+  try{
+    if("keepalive" in Request.prototype)fetch(CN.action,{method:"POST",mode:"no-cors",credentials:"omit",keepalive:true,body:d}).catch(function(){});
+    else navigator.sendBeacon(CN.action,d);
+  }catch(e){}
+}
+document.querySelector('a[href$=".pdf"]').addEventListener("click",function(){count("PDF")});
+document.querySelector('a[href$=".epub"]').addEventListener("click",function(){count("EPUB")});
+dl.addEventListener("click",function(){count("Аудио скачали")});
+au.addEventListener("play",function(){count("Аудио слушали")});
+
 var RV={"action": "https://docs.google.com/forms/d/e/1FAIpQLScErLw0VqRv2FdTQ9sackASJ6KxrEszDY76VFKsHG8Dim0l1Q/formResponse", "q1": "entry.751711893", "who": "entry.358780004", "ok": "entry.1924695719", "csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ5Tfcj6C-FpnZcOzU17awGGznVUpKpPu5rQeUE_3C3DgOlgHV3nHPBywATNplia-_xAhYULmOcgwVQ/pub?gid=2011806315&single=true&output=csv"},rf=document.getElementById("rf"),msg=document.getElementById("msg"),wr=document.getElementById("write"),
   el=function(i){return document.getElementById(i)};
 function say(t){msg.textContent=t;msg.hidden=false}
